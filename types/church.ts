@@ -23,6 +23,7 @@ export type ChurchSettings = {
   email?: string;
   currency?: string;
   bank_name?: string;
+  account_name?: string;
   sort_code?: string;
   account_number?: string;
   /** What the church asks people to write on a bank transfer. */

@@ -5,10 +5,10 @@ type Settings = ChurchSettings | null | undefined;
 
 const text = (value?: string | null) => value?.trim() ?? '';
 
-/** The name saved in Jerur. "Mfm Goshen Assembly" there is still written our way here. */
+/** The name saved in Jerur. "Mfm Goshen Assembly Peterborough" there is still written our way here. */
 export function churchName(settings: Settings) {
   const saved = text(settings?.name);
-  const same = saved.toLowerCase() === churchConfig.name.toLowerCase();
+  const same = saved.toLowerCase().startsWith(churchConfig.name.toLowerCase());
   return saved && !same ? saved : churchConfig.name;
 }
 
@@ -33,7 +33,7 @@ export function bankDetails(settings: Settings) {
   if (!settings || !sortCode || !accountNumber) return [];
   return [
     { label: 'Bank', value: text(settings.bank_name) },
-    { label: 'Account name', value: text(settings.name) && churchName(settings) },
+    { label: 'Account name', value: text(settings.account_name) },
     { label: 'Sort code', value: formatSortCode(sortCode) },
     { label: 'Account number', value: accountNumber },
     { label: 'Reference', value: text(settings.reference) }

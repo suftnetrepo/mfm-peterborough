@@ -30,7 +30,7 @@ See `.env.example` for the full list. Three groups:
   `JERUR_NEXT_API_KEY` is this church's own key (an encrypted identifier, not a shared secret — see
   the comment in `lib/api-client.ts`). It is used on the server only and never sent to the browser.
 - **Brevo** (`BREVO_API_KEY`, `USER_NAME`, `CHURCH_INBOX_EMAIL`) — sends the contact,
-  prayer request, and testimony form submissions (and WOFBI registration, if that feature is on)
+  prayer request, and testimony form submissions
   as email to this church's inbox.
 - **`NEXT_PUBLIC_SITE_URL`** — the site's real production domain. Backs canonical links, Open
   Graph/Twitter card images, and `sitemap.xml`/`robots.txt` (see `app/layout.tsx`, `app/sitemap.ts`,
@@ -41,16 +41,11 @@ See `.env.example` for the full list. Three groups:
 
 Every church-specific *program* — as opposed to core pages every church gets (Home, Events, Give,
 Service Times, Prayer, Contact, New Here, About) — is gated behind a flag in `church.config.ts`:
-`fellowship`, `wofbi`, `bfc`, `freeTransport`, `foodBank`. `writtenTestimonies` shows or hides the
+`fellowship`, `freeTransport`, `foodBank`. `writtenTestimonies` shows or hides the
 testimonies written into the code. All default to `false`.
 `requireFeature()` is a real guard: a disabled feature's route returns an actual 404, not just a
 hidden nav link that's still reachable by URL. `hasFeature()` is the read-only check used to
 conditionally render nav links and homepage cards.
-
-WOFBI and BFC (under `app/resources/`) ship with real Winners Chapel Peterborough content still
-inside them, deliberately — they're 404-gated off by default, but left as complete, worked
-examples of what a church-specific program page looks like end to end. Confirm with the
-church directly before turning either flag on or reusing that content as-is.
 
 ## The home page "Resources" section
 
@@ -91,7 +86,7 @@ these pages pull live from Jerur settings; what is not saved there is left out. 
 solicitor's review before treating this as final legal cover — especially the donations clause in
 `app/terms/page.tsx` once the church's charity/legal registration status is confirmed.
 
-## Known gaps, inherited from the live Winners Chapel site this template was extracted from
+## Known gaps, inherited from the template this site was made from
 
 - **No public Jerur endpoint for contact/prayer-request/testimony submissions** — these go through
   this site's own Brevo integration (`lib/handle-submission.ts`). Fine for a single-church
@@ -100,7 +95,7 @@ solicitor's review before treating this as final legal cover — especially the 
   is hand-written content, hidden unless `writtenTestimonies` is on in `church.config.ts`.
 - **Don't remove `lib/route-cache.ts`.** It caches the Jerur read routes; without it, every SWR
   revalidation (window focus, reconnect) would hit Jerur directly with zero caching in between,
-  which caused a real 429 rate-limit incident on the live Winners Chapel site.
+  which caused a real 429 rate-limit incident on a live site.
 
 ## Project structure
 
@@ -108,7 +103,6 @@ solicitor's review before treating this as final legal cover — especially the 
 church.config.ts      The one file most day-to-day edits touch — theme, features, identity
 app/                   Pages (App Router) and API routes
   api/                Proxy routes to Jerur + email submission routes
-  resources/           Feature-gated example program pages (WOFBI, BFC) — off by default
   sitemap.ts           Generates sitemap.xml
   robots.ts            Generates robots.txt
 components/

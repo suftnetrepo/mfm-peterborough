@@ -4,6 +4,7 @@ import { FaqAccordion } from '@/components/faq/accordion';
 import { Button } from '@/components/ui/button';
 import { getChurchSettings, getRegularServices } from '@/lib/server-data';
 import { addressLines, serviceHours } from '@/lib/church';
+import { hasFeature } from '@/lib/features';
 import type { RegularService } from '@/types/church';
 
 export const metadata: Metadata = {
@@ -27,10 +28,12 @@ const faqItems = (services: RegularService[], address: string) => [
     question: 'What if I need prayer or counselling?',
     answer: "There are pastors available to counsel and pray with you after every service. Just speak to an usher and they'll be happy to direct you."
   },
-  {
-    question: 'Do you provide childcare?',
-    answer: "Yes — our children's church (ages 2–12) and teens church (ages 13–19) run alongside every main service."
-  },
+  ...(hasFeature('childcareAnswer')
+    ? [{
+        question: 'Do you provide childcare?',
+        answer: "Yes — our children's church (ages 2–12) and teens church (ages 13–19) run alongside every main service."
+      }]
+    : []),
   {
     question: 'Where can I park?',
     answer: `Free parking is available on-site${address && ` at ${address}`}. Friendly ushers will be there to guide you as you arrive.`

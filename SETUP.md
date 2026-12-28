@@ -10,7 +10,7 @@ See `README.md` for the full context and reasoning behind each step.
 - [ ] Get their brand assets: logo file, primary/accent colours (hex), preferred font if they have one
 - [ ] Check their address, phone, bank details and service times are saved in Jerur (the site shows nothing for what is not)
 - [ ] Get their real email address for form submissions
-- [ ] Confirm which of the 4 optional features they actually run: WOFBI / BFC / Free Transport / Food Bank
+- [ ] Confirm which of the optional features they actually run: Fellowship / Free Transport / Food Bank
 
 ---
 
@@ -58,7 +58,7 @@ grep -rn "\[Replace\|\[Add\|\[phone\|\[Venue\|\[Town" app/ components/ --include
 
 Key files:
 - `app/about/page.tsx` — the church's real story (2–3 paragraphs)
-- Any feature pages you turned on in step 2 (`app/resources/wofbi/page.tsx`, etc.)
+- Any feature pages you turned on in step 2 (`app/food-bank/page.tsx`, etc.)
 
 ## Step 5 — Environment variables
 
@@ -88,7 +88,7 @@ empty states, so you can check layout/fonts/colours before the backend is wired.
 
 ## Step 7 — Deploy
 
-Push to a new Git repo. Deploy on Render (same setup as Winners Chapel):
+Push to a new Git repo. Deploy on Render:
 - Build command: `npm run build`
 - Start command: `npm start`
 - Add the env vars from step 5 in the Render dashboard

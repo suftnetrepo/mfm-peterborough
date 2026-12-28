@@ -24,9 +24,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const featureRoutes = [
     hasFeature('fellowship') && '/fellowship',
     hasFeature('foodBank') && '/food-bank',
-    hasFeature('freeTransport') && '/free-transport',
-    hasFeature('wofbi') && '/resources/wofbi',
-    hasFeature('bfc') && '/resources/bfc'
+    hasFeature('freeTransport') && '/free-transport'
   ].filter((route): route is string => Boolean(route));
 
   const now = new Date();

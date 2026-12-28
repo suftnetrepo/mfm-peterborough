@@ -9,7 +9,7 @@
  *   White   = holiness
  */
 
-export type ChurchFeature = 'wofbi' | 'bfc' | 'freeTransport' | 'foodBank' | 'fellowship' | 'writtenTestimonies';
+export type ChurchFeature = 'freeTransport' | 'foodBank' | 'fellowship' | 'writtenTestimonies' | 'childcareAnswer';
 
 export type ChurchConfig = {
   name: string;
@@ -60,14 +60,14 @@ export const churchConfig: ChurchConfig = {
   },
 
   features: {
-    wofbi: false,
-    bfc: false,
     freeTransport: false,
     foodBank: false,
     // The Fellowship page, its menu link and its sitemap entry.
     fellowship: false,
     // The testimonies written into this site's code, on Home and /testimonies.
     // The form for sending one in is always there.
-    writtenTestimonies: false
+    writtenTestimonies: false,
+    // The childcare answer on New Here. Hidden until the church confirms it.
+    childcareAnswer: false
   }
 };

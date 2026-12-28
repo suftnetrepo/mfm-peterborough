@@ -22,7 +22,7 @@ function EventRegisterForm() {
       const res = await fetch('/api/events/register', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ event_id: eventId, ...form })
+        body: JSON.stringify({ eventId, ...form })
       });
       if (!res.ok) throw new Error('Registration failed. Please try again.');
       setSuccess(true);

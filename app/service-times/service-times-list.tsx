@@ -3,7 +3,8 @@
 import { Clock, MapPin } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { useRegularServices } from '@/hooks/use-regular-services';
-import { churchConfig } from '@/church.config';
+import { useSettings } from '@/hooks/use-settings';
+import { addressLines, serviceHours } from '@/lib/church';
 
 const tones = [
   { bg: 'bg-[#DCE6EF]', text: 'text-[#3E5C74]' }, // steel blue
@@ -14,6 +15,8 @@ const tones = [
 
 export function ServiceTimesList() {
   const { services } = useRegularServices();
+  const { settings } = useSettings();
+  const address = addressLines(settings).join(', ');
 
   if (services.length === 0) {
     return <p className="text-ink-soft text-center">Service times are being updated — please check back shortly.</p>;
@@ -31,12 +34,12 @@ export function ServiceTimesList() {
             <h3 className="font-display text-xl mb-3">{service.title}</h3>
             <div className="flex items-center gap-2 text-ink-soft text-[13.5px] mb-2">
               <Clock size={15} className="shrink-0" />
-              {service.start_time} – {service.end_time}
+              {serviceHours(service)}
             </div>
-            {!service.remote && (
+            {!service.remote && address && (
               <div className="flex items-start gap-2 text-ink-soft text-[13.5px] mb-3">
                 <MapPin size={15} className="shrink-0 mt-0.5" />
-                <span>{churchConfig.address.line1}, {churchConfig.address.line2}</span>
+                <span>{address}</span>
               </div>
             )}
             {service.description && <p className="text-[14px] text-ink-soft mb-5">{service.description}</p>}

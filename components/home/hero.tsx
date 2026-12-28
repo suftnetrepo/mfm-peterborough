@@ -6,9 +6,10 @@ import Link from 'next/link';
 import { X, ChevronLeft, ChevronRight } from 'lucide-react';
 import { useSettings } from '@/hooks/use-settings';
 import type { Slider } from '@/types/church';
+import { churchConfig } from '@/church.config';
 
 const FALLBACK_FLYERS: Slider[] = [
-  { title: 'MFM Peterborough', message: '', status: true, imageOnly: true,
+  { title: churchConfig.name, message: '', status: true, imageOnly: true,
     secure_url: 'https://images.unsplash.com/photo-1415201364774-f6f0bb35f28f?w=800&q=80' },
   { title: 'Prayer Warriors', message: '', status: true, imageOnly: true,
     secure_url: 'https://images.unsplash.com/photo-1504052434569-70ad5836ab65?w=800&q=80' },

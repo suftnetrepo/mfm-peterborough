@@ -1,22 +1,19 @@
 import type { Metadata } from 'next';
 import { PageHeader } from '@/components/layout/page-header';
+import { LegalContact } from '@/components/layout/legal-contact';
 import { LegalSection, LegalList } from '@/components/layout/legal-section';
 import { getChurchSettings } from '@/lib/server-data';
-import { churchConfig } from '@/church.config';
+import { addressLines, churchName, churchPhone } from '@/lib/church';
 
 export const metadata: Metadata = { title: 'Privacy Policy' };
 
-export const revalidate = 300;
-
-const LAST_UPDATED = 'September 2026';
+const LAST_UPDATED = 'December 2026';
 
 export default async function PrivacyPolicyPage() {
   const settings = await getChurchSettings();
-  const email = settings?.data?.email || 'mfmpeterborough@gmail.com';
-  const phone = settings?.data?.mobile;
-  const address = settings?.data?.address
-    ? `${settings.data.address.addressLine1}, ${settings.data.address.town}, ${settings.data.address.postcode}`
-    : `${churchConfig.address.line1}, ${churchConfig.address.line2}`;
+  const name = churchName(settings?.data);
+  const phone = churchPhone(settings?.data);
+  const address = addressLines(settings?.data).join(', ');
 
   return (
     <main>
@@ -27,10 +24,9 @@ export default async function PrivacyPolicyPage() {
 
           <LegalSection title="1. Who we are">
             <p>
-              {churchConfig.name} (&ldquo;{churchConfig.shortName}&rdquo;, &ldquo;we&rdquo;, &ldquo;us&rdquo;, &ldquo;our&rdquo;) operates this
+              {name} (&ldquo;we&rdquo;, &ldquo;us&rdquo;, &ldquo;our&rdquo;) operates this
               website. We are the data controller for the personal information described in this policy — the organisation responsible for
-              deciding how and why it is used. If you have any questions about this policy or how we handle your information, contact us at{' '}
-              <a href={`mailto:${email}`} className="text-indigo hover:text-indigo-deep">{email}</a>.
+              deciding how and why it is used. If you have any questions about this policy or how we handle your information, contact us <LegalContact />.
             </p>
           </LegalSection>
 
@@ -41,7 +37,8 @@ export default async function PrivacyPolicyPage() {
                 'Your name, email address, and message, when you send us a general enquiry.',
                 'Your name, email address, and prayer request, when you ask us to pray for you.',
                 'Your name, email address, and testimony, when you share what God has done in your life.',
-                'Your name, email address, and phone number, when you register for an event.'
+                'Your name, email address, and phone number, when you register for an event.',
+                'The amount, what the gift is for and, if you choose to give them, your name and email address, when you give by card.'
               ]}
             />
             <p>We do not require an account or login to use this website, and we do not collect personal information passively as you browse — see our Cookie Policy for more on that.</p>
@@ -54,10 +51,11 @@ export default async function PrivacyPolicyPage() {
                 'To respond to a general enquiry sent through our contact form.',
                 'To pray for you and, where appropriate, follow up pastorally on a prayer request.',
                 'To review a submitted testimony and, with your agreement, share it on this website.',
-                'To register you for an event and send you information related to it.'
+                'To register you for an event and send you information related to it.',
+                'To take a card gift, show you whether it went through, and keep the church’s record of what was given.'
               ]}
             />
-            <p>Our legal basis for this is your consent in submitting the form, and our legitimate interest in responding to enquiries and running church activities.</p>
+            <p>Our legal basis for this is your consent in submitting the form, and our legitimate interest in responding to enquiries, running church activities, and keeping proper records of gifts.</p>
           </LegalSection>
 
           <LegalSection title="4. Sensitive information">
@@ -68,29 +66,60 @@ export default async function PrivacyPolicyPage() {
             </p>
           </LegalSection>
 
-          <LegalSection title="5. Who we share it with">
+          <LegalSection title="5. Card gifts">
+            <p>
+              When you give by card, you pay on a page run by Stripe, and the money goes to our own Stripe account. We never see or
+              store your full card number. Jerur, the church management platform we use, sends Stripe the amount, what the gift is for,
+              the church&apos;s name and, if you gave it, your email address. Your name is not sent to Stripe by us, though Stripe may ask
+              for it with your card. Stripe asks for an email address on its page, and the church can see the payment in its Stripe account.
+            </p>
+            <p>
+              Once a gift is paid, Jerur keeps the church&apos;s record of it: your name if you gave it, the email address used for the
+              payment, the amount, what it was for, the date, any refund, and Stripe&apos;s reference. If you start a gift but do not pay,
+              its details are deleted after about 30 days.
+            </p>
+            <p>
+              Until a gift is paid or you close the tab, your browser also remembers the amount, what it is for, and a random number
+              for that gift, so that it cannot be taken twice by mistake. After payment, the address of our thank-you page contains a
+              random reference. Anyone who has that address can see the amount, what the gift was for, its date, and whether it was
+              paid, but not who gave it.
+            </p>
+          </LegalSection>
+
+          <LegalSection title="6. Photos">
+            <p>
+              Our home page shows photos of church life, which our team chooses and uploads to Jerur. The images are stored by its image
+              provider, Cloudinary, and anyone who visits this website can see them. People may be recognisable, which can show that they
+              attend our church. We must have the agreement of the people shown and, for children, of a parent or guardian. If you are in a
+              photo and would like it taken down, contact us <LegalContact /> and we will remove it. A removed photo can stay
+              visible on this website for a short time while saved copies of the page and image expire.
+            </p>
+          </LegalSection>
+
+          <LegalSection title="7. Who we share it with">
             <LegalList
               items={[
                 <>Messages submitted through our forms are delivered to our church inbox using Brevo, a transactional email provider, acting on our behalf as a data processor.</>,
-                <>Event registrations are recorded on the church management platform that also powers our events, fellowship, and service times listings, so our team can plan and manage attendance.</>
+                <>Event registrations are recorded on the church management platform that also powers our events, fellowship, and service times listings, so our team can plan and manage attendance.</>,
+                <>Card gifts are paid through Stripe and recorded on Jerur, as described in section 5.</>
               ]}
             />
             <p>We do not sell your information, and we do not share it with third parties for their own marketing purposes.</p>
           </LegalSection>
 
-          <LegalSection title="6. How long we keep it">
+          <LegalSection title="8. How long we keep it">
             <p>
               We keep enquiry, prayer request, and testimony messages for as long as reasonably needed to respond and provide pastoral
               follow-up, and event registration details for as long as needed to plan, run, and review the event — after which they are
-              deleted or anonymised.
+              deleted or anonymised. The church&apos;s record of a gift is kept until we delete it, and Stripe keeps its own records.
             </p>
           </LegalSection>
 
-          <LegalSection title="7. Cookies">
+          <LegalSection title="9. Cookies">
             <p>This website does not use cookies for analytics, advertising, or tracking. See our <a href="/cookies" className="text-indigo hover:text-indigo-deep">Cookie Policy</a> for full details.</p>
           </LegalSection>
 
-          <LegalSection title="8. Your rights">
+          <LegalSection title="10. Your rights">
             <p>Under UK data protection law, you have the right to:</p>
             <LegalList
               items={[
@@ -102,31 +131,30 @@ export default async function PrivacyPolicyPage() {
               ]}
             />
             <p>
-              To exercise any of these rights, contact us at <a href={`mailto:${email}`} className="text-indigo hover:text-indigo-deep">{email}</a>.
+              To exercise any of these rights, contact us <LegalContact />.
               If you are not satisfied with our response, you have the right to complain to the Information Commissioner&apos;s Office (ICO) at{' '}
               <a href="https://ico.org.uk" target="_blank" rel="noopener noreferrer" className="text-indigo hover:text-indigo-deep">ico.org.uk</a>.
             </p>
           </LegalSection>
 
-          <LegalSection title="9. Keeping your information safe">
+          <LegalSection title="11. Keeping your information safe">
             <p>
               We take reasonable technical and organisational steps to protect the information you share with us, including using
               reputable, encrypted third-party services for email delivery and data storage.
             </p>
           </LegalSection>
 
-          <LegalSection title="10. Changes to this policy">
+          <LegalSection title="12. Changes to this policy">
             <p>We may update this policy from time to time. The date at the top of this page shows when it was last revised.</p>
           </LegalSection>
 
-          <LegalSection title="11. Contact us">
+          <LegalSection title="13. Contact us">
             <p>
-              {churchConfig.name}
-              <br />
-              {address}
-              <br />
-              <a href={`mailto:${email}`} className="text-indigo hover:text-indigo-deep">{email}</a>
+              {name}
+              {address && <><br />{address}</>}
               {phone && <><br />{phone}</>}
+              <br />
+              Contact us <LegalContact />
             </p>
           </LegalSection>
         </div>

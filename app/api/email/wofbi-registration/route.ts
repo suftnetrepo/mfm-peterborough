@@ -2,7 +2,7 @@ import { NextResponse } from 'next/server';
 import { sendBrevoEmail } from '@/lib/mail';
 import { emailTemplates } from '@/lib/email-templates';
 import { hasFeature } from '@/lib/features';
-import { churchConfig } from '@/church.config';
+import { getChurchName } from '@/lib/server-data';
 
 export async function POST(req: Request) {
   // A disabled feature shouldn't accept submissions via a direct POST even
@@ -20,7 +20,7 @@ export async function POST(req: Request) {
     }
 
     await sendBrevoEmail({
-      sender: { email: process.env.USER_NAME ?? '', name: `${churchConfig.name} website` },
+      sender: { email: process.env.USER_NAME ?? '', name: `${await getChurchName()} website` },
       to: [{ email: process.env.CHURCH_INBOX_EMAIL ?? '' }],
       subject: `New WOFBI registration: ${firstName} ${lastName}`,
       textContent: `${firstName} ${lastName} (${email}, ${phone}) registered for WOFBI — ${campus}`,

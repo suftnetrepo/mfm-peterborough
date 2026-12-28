@@ -1,18 +1,21 @@
 import type { Metadata } from 'next';
 import Image from 'next/image';
 import { PageHeader } from '@/components/layout/page-header';
+import { getChurchName } from '@/lib/server-data';
 
 export const metadata: Metadata = {
   title: 'About Us',
-  description: 'Welcome to MFM Peterborough — the Peterborough branch of the Mountain of Fire and Miracles Ministries UK.'
+  description: 'The Peterborough branch of the Mountain of Fire and Miracles Ministries UK.'
 };
 
-export default function AboutPage() {
+export default async function AboutPage() {
+  const name = await getChurchName();
+
   return (
     <main>
       <PageHeader
         eyebrow="About us"
-        title="About MFM Peterborough"
+        title={`About ${name}`}
         description="The Peterborough branch of Mountain of Fire and Miracles Ministries UK."
       />
 
@@ -22,7 +25,7 @@ export default function AboutPage() {
           <div>
             <div className="eyebrow text-gold-deep mb-4">Who we are</div>
             <h2 className="font-display text-[30px] mb-8 max-w-[520px]">
-              Welcome to MFM Peterborough
+              Welcome to {name}
             </h2>
             <div className="flex flex-col gap-5 text-[15.5px] text-ink-soft leading-[1.9]">
               <p>
@@ -61,7 +64,7 @@ export default function AboutPage() {
             <div className="relative aspect-[4/5] rounded-lg overflow-hidden">
               <Image
                 src="https://images.unsplash.com/photo-1609234656388-0ff363383899?w=800&q=80"
-                alt="MFM Peterborough congregation in worship"
+                alt="People in worship"
                 fill
                 sizes="480px"
                 className="object-cover"

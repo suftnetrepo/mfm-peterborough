@@ -1,6 +1,6 @@
 /**
- * church.config.ts — MFM Peterborough
- * Mountain of Fire and Miracles Ministries — Peterborough
+ * church.config.ts — MFM Goshen Assembly
+ * Mountain of Fire and Miracles Ministries, Peterborough
  *
  * Brand colours derived from the MFM logo's official symbolic meaning:
  *   Purple  = royalty / royal priesthood
@@ -9,13 +9,12 @@
  *   White   = holiness
  */
 
-export type ChurchFeature = 'wofbi' | 'bfc' | 'freeTransport' | 'foodBank';
+export type ChurchFeature = 'wofbi' | 'bfc' | 'freeTransport' | 'foodBank' | 'fellowship' | 'writtenTestimonies';
 
 export type ChurchConfig = {
   name: string;
   shortName: string;
   tagline: string;
-  address: { line1: string; line2: string };
   heroPhoto: string | null;
   logoPath: string | null;
   theme: {
@@ -30,13 +29,10 @@ export type ChurchConfig = {
 };
 
 export const churchConfig: ChurchConfig = {
-  name: 'Mountain of Fire and Miracles Ministries — Peterborough',
-  shortName: 'MFM Peterborough',
+  // Used until Jerur answers, and for its spelling; see churchName() in lib/church.ts.
+  name: 'MFM Goshen Assembly',
+  shortName: 'MFM Goshen',
   tagline: 'Revival of Apostolic Signs, Holy Ghost fireworks, and the unlimited demonstration of God\'s power.',
-  address: {
-    line1: '[Venue — to be confirmed]',
-    line2: 'Peterborough, [Postcode]'
-  },
   heroPhoto: null,   // set to '/hero.jpg' once a real congregation photo is supplied
   logoPath: '/logo.png',
 
@@ -67,6 +63,11 @@ export const churchConfig: ChurchConfig = {
     wofbi: false,
     bfc: false,
     freeTransport: false,
-    foodBank: false
+    foodBank: false,
+    // The Fellowship page, its menu link and its sitemap entry.
+    fellowship: false,
+    // The testimonies written into this site's code, on Home and /testimonies.
+    // The form for sending one in is always there.
+    writtenTestimonies: false
   }
 };

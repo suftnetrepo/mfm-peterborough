@@ -1,11 +1,14 @@
 import type { Metadata } from 'next';
-import { MapPin, Phone, Mail, HeartHandshake, MessageCircle, Clock, type LucideIcon } from 'lucide-react';
+import { HeartHandshake, MessageCircle, Clock } from 'lucide-react';
 import { ContactFormSection } from './contact-form-section';
-import { AddressValue, PhoneValue, EmailValue } from './contact-info';
+import { ContactInfo } from './contact-info';
+import { ChurchName } from '@/components/church/church-name';
+import { churchEmail } from '@/lib/church';
+import { getChurchSettings } from '@/lib/server-data';
 
 export const metadata: Metadata = {
   title: 'Contact Us',
-  description: 'Reach MFM Peterborough — general enquiries, prayer requests, and counselling.'
+  description: 'Get in touch — general enquiries, prayer requests, and counselling.'
 };
 
 const WAYS = [
@@ -27,12 +30,17 @@ const WAYS = [
     Icon: Clock,
     title: 'Counselling',
     desc: 'Speak to a pastor in confidence. We are here for you.',
-    action: 'Contact via email',
-    href: 'mailto:mfmpeterborough@gmail.com'
+    action: 'Send a message below',
+    href: '#form'
   }
 ];
 
-export default function ContactPage() {
+export default async function ContactPage() {
+  const email = churchEmail((await getChurchSettings())?.data);
+  const ways = WAYS.map((way) =>
+    way.title === 'Counselling' && email ? { ...way, action: 'Contact via email', href: `mailto:${email}` } : way
+  );
+
   return (
     <main>
       {/* Dark purple header banner — distinctly different from page-header */}
@@ -44,7 +52,7 @@ export default function ContactPage() {
           <h1 className="font-display text-[42px] font-semibold text-white mb-4">Contact Us</h1>
           <p className="text-[#C5B8E0] text-[16px] leading-[1.75]">
             We would love to hear from you. Whether you have a question, a prayer need, or simply
-            want to find out more about MFM Peterborough, we&apos;re here to help.
+            want to find out more about <ChurchName />, we&apos;re here to help.
           </p>
         </div>
       </div>
@@ -52,7 +60,7 @@ export default function ContactPage() {
       {/* Three ways to reach us */}
       <div className="bg-paper-alt px-8 py-12">
         <div className="max-w-[1000px] mx-auto grid grid-cols-1 md:grid-cols-3 gap-6">
-          {WAYS.map(({ Icon, title, desc, action, href }) => (
+          {ways.map(({ Icon, title, desc, action, href }) => (
             <div key={title} className="bg-white rounded-lg p-7 border border-[rgba(91,15,168,0.1)] flex flex-col">
               <div className="w-12 h-12 rounded-full bg-sage-soft flex items-center justify-center mb-5">
                 <Icon size={22} className="text-indigo" />
@@ -69,38 +77,11 @@ export default function ContactPage() {
 
       {/* Two-column: contact details left, form right */}
       <section id="form" className="px-8 py-16 bg-white">
-        <div className="max-w-[1000px] mx-auto grid grid-cols-1 lg:grid-cols-[1fr_1.3fr] gap-14">
-          <div>
-            <h2 className="font-display text-[26px] font-semibold text-ink mb-8">Visit or reach us</h2>
-            <div className="flex flex-col gap-7">
-              <ContactRow Icon={MapPin} label="Address">
-                <AddressValue />
-              </ContactRow>
-              <ContactRow Icon={Phone} label="Phone">
-                <PhoneValue />
-              </ContactRow>
-              <ContactRow Icon={Mail} label="Email">
-                <EmailValue />
-              </ContactRow>
-            </div>
-          </div>
+        <div className="max-w-[1000px] mx-auto grid grid-cols-1 lg:grid-cols-[1fr_1.3fr] lg:has-[>:only-child]:grid-cols-1 gap-14">
+          <ContactInfo />
           <ContactFormSection />
         </div>
       </section>
     </main>
-  );
-}
-
-function ContactRow({ Icon, label, children }: { Icon: LucideIcon; label: string; children: React.ReactNode }) {
-  return (
-    <div className="flex gap-4">
-      <div className="w-10 h-10 rounded-full bg-sage-soft flex items-center justify-center shrink-0 mt-0.5">
-        <Icon size={18} className="text-indigo" />
-      </div>
-      <div>
-        <div className="text-[11.5px] font-semibold font-mono uppercase tracking-[0.1em] text-ink-soft mb-1">{label}</div>
-        {children}
-      </div>
-    </div>
   );
 }

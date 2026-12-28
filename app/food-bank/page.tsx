@@ -2,7 +2,7 @@ import type { Metadata } from 'next';
 import { PageHeader } from '@/components/layout/page-header';
 import { FoodBankIllustration } from '@/components/illustrations/food-bank-illustration';
 import { requireFeature } from '@/lib/features';
-import { churchConfig } from '@/church.config';
+import { getChurchName } from '@/lib/server-data';
 import { ShoppingBasket, Landmark } from 'lucide-react';
 
 export const metadata: Metadata = {
@@ -14,8 +14,9 @@ export const metadata: Metadata = {
 // disabled by default (see church.config.ts). Enable it and replace the
 // placeholder copy/contact details below with the real program details for
 // a church that actually runs one.
-export default function FoodBankPage() {
+export default async function FoodBankPage() {
   requireFeature('foodBank');
+  const name = await getChurchName();
 
   return (
     <main>
@@ -32,10 +33,9 @@ export default function FoodBankPage() {
           </div>
           <div>
             <div className="eyebrow text-sage mb-3.5">How it works</div>
-            <h2 className="text-[30px] mb-5">Support the {churchConfig.shortName} food bank</h2>
+            <h2 className="text-[30px] mb-5">Support the {name} food bank</h2>
             <p className="text-base text-ink-soft mb-8">
-              [Replace with the real schedule and location — e.g. &quot;Every third Sunday, we extend a hand of hope through our
-              food bank at {churchConfig.address.line1}.&quot;] Your generous donation helps fill bags with essential food items
+              Your generous donation helps fill bags with essential food items
               for those in need.
             </p>
             <div className="flex flex-col gap-6">
@@ -57,10 +57,7 @@ export default function FoodBankPage() {
                 <div>
                   <h4 className="text-base font-semibold font-sans mb-1.5">Or give financially</h4>
                   <p className="text-[14.5px] text-ink-soft">
-                    Speak to any church official, or contact us via{' '}
-                    <a href="tel:00000000000" className="text-gold-deep font-semibold">
-                      [phone number]
-                    </a>{' '}
+                    Speak to any church official, or <a href="/contact" className="text-gold-deep font-semibold">contact us</a>{' '}
                     to arrange your donation.
                   </p>
                 </div>
@@ -74,9 +71,6 @@ export default function FoodBankPage() {
         <div className="max-w-[600px] mx-auto">
           <div className="eyebrow text-sage mb-3.5">This week</div>
           <h3 className="text-2xl mb-2.5">Bring a bag, change a family&apos;s week</h3>
-          <p className="text-[15px] text-ink-soft mb-6">
-            [Replace with the real collection schedule and location, e.g. &quot;{churchConfig.address.line1}, {churchConfig.address.line2}.&quot;]
-          </p>
           <a href="/service-times" className="inline-flex items-center gap-2 text-sm font-semibold px-[22px] py-[11px] rounded-[3px] bg-sage text-white hover:bg-sage/90">
             See service times
           </a>

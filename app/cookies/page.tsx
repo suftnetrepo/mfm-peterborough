@@ -1,18 +1,13 @@
 import type { Metadata } from 'next';
 import { PageHeader } from '@/components/layout/page-header';
+import { LegalContact } from '@/components/layout/legal-contact';
 import { LegalSection } from '@/components/layout/legal-section';
-import { getChurchSettings } from '@/lib/server-data';
 
 export const metadata: Metadata = { title: 'Cookies' };
 
-export const revalidate = 300;
+const LAST_UPDATED = 'December 2026';
 
-const LAST_UPDATED = 'September 2026';
-
-export default async function CookiesPage() {
-  const settings = await getChurchSettings();
-  const email = settings?.data?.email || 'mfmpeterborough@gmail.com';
-
+export default function CookiesPage() {
   return (
     <main>
       <PageHeader eyebrow="Legal" title="Cookie policy" description="How we use cookies on this website." />
@@ -39,11 +34,16 @@ export default async function CookiesPage() {
               This site doesn&apos;t require you to log in and doesn&apos;t remember any personal preferences between visits, so it doesn&apos;t
               need to set any cookies to function.
             </p>
+            <p>
+              When you start a card gift, your browser&apos;s session storage keeps the amount, what the gift is for, and a random number for
+              that gift. This stops the same gift being taken twice if you press the button again or come back to the page. It does not
+              hold your name, email address, or card details, and it is cleared when the gift is paid or you close the tab.
+            </p>
           </LegalSection>
 
           <LegalSection title="4. Third-party links">
             <p>
-              Some pages link out to third-party services — for example, our online giving partner, or a video-conferencing link for our
+              Some pages link out to third-party services — for example, Stripe&apos;s payment page when you give by card, or a video-conferencing link for our
               prayer line. Once you leave our website and visit one of these external sites, their own cookie and privacy policies apply,
               not ours. We encourage you to review those before you carry on.
             </p>
@@ -58,8 +58,7 @@ export default async function CookiesPage() {
 
           <LegalSection title="6. Questions">
             <p>
-              If you have any questions about this policy, contact us at{' '}
-              <a href={`mailto:${email}`} className="text-indigo hover:text-indigo-deep">{email}</a>.
+              If you have any questions about this policy, contact us <LegalContact />.
             </p>
           </LegalSection>
         </div>

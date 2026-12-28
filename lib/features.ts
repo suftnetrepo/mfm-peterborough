@@ -7,7 +7,7 @@ export function hasFeature(feature: ChurchFeature): boolean {
 
 /**
  * Call at the top of any page that only exists for churches with that
- * feature enabled (WOFBI, BFC, Free Transport, Food Bank). This is the
+ * feature enabled (Fellowship, WOFBI, BFC, Free Transport, Food Bank). This is the
  * actual enforcement — hiding the nav link alone isn't a guard, since the
  * route would still render for anyone who has the URL. A church that
  * doesn't have this feature gets a real 404, not a page with nothing to

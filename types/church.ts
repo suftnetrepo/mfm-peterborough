@@ -25,6 +25,8 @@ export type ChurchSettings = {
   bank_name?: string;
   sort_code?: string;
   account_number?: string;
+  /** What the church asks people to write on a bank transfer. */
+  reference?: string;
   address?: {
     addressLine1?: string;
     town?: string;
@@ -87,4 +89,25 @@ export type ChurchEvent = {
   status?: boolean;
   can_register?: boolean;
   location?: { type: 'Point'; coordinates: [number, number] };
+};
+
+export type ChurchPhoto = {
+  id: string;
+  secure_url: string;
+  card_url: string;
+  date: string;
+};
+
+export type GivingFund = { value: string; label: string };
+
+export type GivingConfig = { available: false } | { available: true; currency: string; funds: GivingFund[] };
+
+/** What Jerur says about a card gift. `unpaid` means Stripe's page is still open and nothing was paid. */
+export type GiftStatus = {
+  status: 'complete' | 'pending' | 'not_completed';
+  unpaid?: boolean;
+  amount: number;
+  currency: string;
+  fund: string;
+  date?: string;
 };

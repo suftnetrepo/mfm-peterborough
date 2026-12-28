@@ -4,7 +4,8 @@ import './globals.css';
 import { Navbar } from '@/components/layout/navbar';
 import { Footer } from '@/components/layout/footer';
 import { SwrProvider } from '@/components/providers/swr-provider';
-import { getChurchSettings, getRegularServices } from '@/lib/server-data';
+import { getChurchName, getChurchSettings, getRegularServices } from '@/lib/server-data';
+import { addressLines, churchName } from '@/lib/church';
 import { churchConfig } from '@/church.config';
 
 const displayFont = Playfair_Display({ subsets: ['latin'], variable: '--font-display', weight: ['400', '500', '600'] });
@@ -17,46 +18,53 @@ const monoFont = IBM_Plex_Mono({ subsets: ['latin'], variable: '--font-mono', we
 const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL || 'http://localhost:3001';
 const OG_IMAGE = 'https://images.unsplash.com/photo-1609234656388-0ff363383899?w=1200&h=630&fit=crop&q=80';
 
-export const metadata: Metadata = {
-  metadataBase: new URL(SITE_URL),
-  title: {
-    // Every page's <title> reads "<Page> — MFM Peterborough"; the home page,
-    // which sets no page-specific title, falls back to just "MFM Peterborough".
-    default: churchConfig.shortName,
-    template: `%s — ${churchConfig.shortName}`
-  },
-  description: churchConfig.tagline,
-  keywords: [
-    'MFM Peterborough',
-    'Mountain of Fire and Miracles Ministries',
-    'MFM UK',
-    'Church in Peterborough',
-    'Pentecostal church Peterborough',
-    'Prayer meeting Peterborough',
-    'Sunday service Peterborough',
-    'Deliverance ministry UK'
-  ],
-  robots: { index: true, follow: true },
-  icons: {
-    icon: '/logo.png',
-    shortcut: '/logo.png',
-    apple: '/logo.png'
-  },
-  openGraph: {
-    title: churchConfig.shortName,
+// Pages are rebuilt with fresh details from Jerur at most every five minutes.
+export const revalidate = 300;
+
+export async function generateMetadata(): Promise<Metadata> {
+  const name = await getChurchName();
+
+  return {
+    metadataBase: new URL(SITE_URL),
+    title: {
+      // Every page's <title> reads "<Page> — MFM Goshen Assembly"; the home page,
+      // which sets no page-specific title, falls back to just the name.
+      default: name,
+      template: `%s — ${name}`
+    },
     description: churchConfig.tagline,
-    siteName: churchConfig.shortName,
-    type: 'website',
-    locale: 'en_GB',
-    images: [{ url: OG_IMAGE, width: 1200, height: 630, alt: churchConfig.name }]
-  },
-  twitter: {
-    card: 'summary_large_image',
-    title: churchConfig.shortName,
-    description: churchConfig.tagline,
-    images: [OG_IMAGE]
-  }
-};
+    keywords: [
+      name,
+      'Mountain of Fire and Miracles Ministries',
+      'MFM UK',
+      'Church in Peterborough',
+      'Pentecostal church Peterborough',
+      'Prayer meeting Peterborough',
+      'Sunday service Peterborough',
+      'Deliverance ministry UK'
+    ],
+    robots: { index: true, follow: true },
+    icons: {
+      icon: '/logo.png',
+      shortcut: '/logo.png',
+      apple: '/logo.png'
+    },
+    openGraph: {
+      title: name,
+      description: churchConfig.tagline,
+      siteName: name,
+      type: 'website',
+      locale: 'en_GB',
+      images: [{ url: OG_IMAGE, width: 1200, height: 630, alt: name }]
+    },
+    twitter: {
+      card: 'summary_large_image',
+      title: name,
+      description: churchConfig.tagline,
+      images: [OG_IMAGE]
+    }
+  };
+}
 
 export default async function RootLayout({ children }: { children: React.ReactNode }) {
   const [settings, services] = await Promise.all([getChurchSettings(), getRegularServices()]);
@@ -70,15 +78,15 @@ export default async function RootLayout({ children }: { children: React.ReactNo
   const jsonLd = {
     '@context': 'https://schema.org',
     '@type': 'Church',
-    name: churchConfig.name,
+    name: churchName(settings?.data),
     url: SITE_URL,
     logo: `${SITE_URL}/logo.png`,
-    ...(settings?.data?.address && {
+    ...(addressLines(settings?.data).length > 0 && {
       address: {
         '@type': 'PostalAddress',
-        streetAddress: settings.data.address.addressLine1,
-        addressLocality: settings.data.address.town,
-        postalCode: settings.data.address.postcode,
+        streetAddress: settings?.data.address?.addressLine1 || undefined,
+        addressLocality: settings?.data.address?.town || undefined,
+        postalCode: settings?.data.address?.postcode || undefined,
         addressCountry: 'GB'
       }
     }),
@@ -90,7 +98,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
     <html lang="en" className={`${displayFont.variable} ${sansFont.variable} ${monoFont.variable}`}>
       <body className="min-h-screen flex flex-col">
         {/* eslint-disable-next-line react/no-danger */}
-        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, '\\u003c') }} />
         <SwrProvider fallback={fallback}>
           <Navbar />
           <div className="flex-1 flex flex-col">{children}</div>

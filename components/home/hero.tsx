@@ -78,7 +78,7 @@ export function Hero() {
             style={{ background: 'linear-gradient(to right, rgba(10,4,26,0.94) 0%, rgba(10,4,26,0.88) 50%, rgba(10,4,26,0.80) 100%)' }}
           />
         </div>
-        <div className="relative max-w-[1200px] mx-auto px-1 py-16 grid grid-cols-1 lg:grid-cols-[1.05fr_0.95fr] gap-12 items-center">
+        <div className="relative max-w-[1200px] mx-auto px-8 py-16 grid grid-cols-1 lg:grid-cols-[1.05fr_0.95fr] gap-12 items-center">
 
           {/* Left — text */}
           <div>

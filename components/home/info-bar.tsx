@@ -28,7 +28,7 @@ export function InfoBar() {
 
   return (
     <div className="w-full bg-[#F5F0E8] py-5">
-      <div className="max-w-[1200px] mx-auto ">
+      <div className="max-w-[1200px] mx-auto px-8">
         <div className={cn('grid grid-cols-1 gap-4', COLUMNS[items.length])}>
           {items.map(({ icon: Icon, iconBg, iconColor, main, sub }) => (
             <div key={iconBg} className="bg-white rounded-lg px-5 py-4 flex items-center gap-4 shadow-sm border border-[rgba(0,0,0,0.07)]">

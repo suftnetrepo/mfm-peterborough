@@ -1,70 +1,38 @@
 import type { Metadata } from 'next';
-import { PageHeader } from '@/components/layout/page-header';
-import { Button } from '@/components/ui/button';
+import { GiveHeader } from './give-header';
+import { CardGiftForm } from './card-gift-form';
 import { BankTransferCard } from './bank-transfer-card';
-import { hasFeature } from '@/lib/features';
-import { CloudCog, Mail } from 'lucide-react';
+import { bankDetails } from '@/lib/church';
+import { getChurchSettings, getGivingConfig } from '@/lib/server-data';
+import { cn } from '@/lib/utils';
 
-export const metadata: Metadata = {
-  title: 'Give',
-  description: 'When you give your tithe and offering, you unlock kingdom blessings — prepare for divine provision.'
-};
+const DESCRIPTION = 'When you give your tithe and offering, you unlock kingdom blessings — prepare for divine provision.';
 
-export default function GivePage() {
+export const metadata: Metadata = { title: 'Give', description: DESCRIPTION };
+
+// Asked each time, so the form goes as soon as the church turns card giving off.
+export const dynamic = 'force-dynamic';
+
+export default async function GivePage() {
+  const [settings, giving] = await Promise.all([getChurchSettings(), getGivingConfig()]);
+  const bank = bankDetails(settings?.data);
+
   return (
     <main>
-      <PageHeader
-        eyebrow="Giving"
-        title="Covenant of blessing"
-        description="When you give your tithe and offering, you unlock kingdom blessings — prepare for divine provision."
-      />
+      <GiveHeader title="Covenant of blessing" description={DESCRIPTION} />
 
-      <section className="px-8 py-[90px]">
-        <div className="max-w-[1160px] mx-auto">
-          <div className="text-center max-w-[600px] mx-auto mb-[54px]">
-            <div className="eyebrow text-gold-deep mb-3.5">Three ways to give</div>
-            <h2 className="text-[30px]">Choose what works for you</h2>
-          </div>
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-[26px]">
-            <div className="bg-paper border border-ink/10 rounded-md p-8">
-              <div className="w-11 h-11 rounded-full bg-gold-pale text-gold-deep flex items-center justify-center mb-[22px]">
-                <CloudCog size={20} />
-              </div>
-              <h3 className="text-lg font-semibold font-sans mb-2.5">Give online</h3>
-              <p className="text-[14.5px] text-ink-soft">Via the Tithe.ly app or website. It&apos;s quick, easy, and secure.</p>
-              <a href="https://giving.winners-chapel.org.uk/" className="inline-block mt-4 text-[13px] font-semibold text-gold-deep border-b border-gold">
-                Give via Online →
-              </a>
-            </div>
+      <section className="px-6 pt-16 pb-20">
+        <div className={cn('mx-auto grid gap-7 items-start', giving.available ? 'max-w-[1112px] lg:grid-cols-[minmax(0,1fr)_320px]' : 'max-w-[480px]')}>
+          {giving.available && <CardGiftForm currency={giving.currency} funds={giving.funds} />}
 
-            <BankTransferCard />
-
-            <div className="bg-paper border border-ink/10 rounded-md p-8">
-              <div className="w-11 h-11 rounded-full bg-gold-pale text-gold-deep flex items-center justify-center mb-[22px]">
-                <Mail size={20} />
-              </div>
-              <h3 className="text-lg font-semibold font-sans mb-2.5">Use a giving envelope</h3>
+          <div className="flex flex-col gap-7">
+            {bank.length > 0 && <BankTransferCard rows={bank} />}
+            <section className="bg-white border border-ink/10 rounded-md px-6 py-7">
+              <h2 className="text-[22px] mb-2.5">Giving envelope</h2>
               <p className="text-[14.5px] text-ink-soft">
-                Available during any of our services — you&apos;ll find these at the back of the church.
+                Available during any of our services. You&apos;ll find these at the back of the church.
               </p>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <section className="bg-indigo text-white text-center px-8 py-[70px]">
-        <div className="max-w-[640px] mx-auto">
-          <div className="eyebrow text-gold mb-5">Every gift matters</div>
-          <blockquote className="font-display italic text-xl lg:text-[23px] leading-[1.5] text-[#F3F1EA] mb-[30px]">
-            &ldquo;Give, and it will be given to you.&rdquo; Your tithes and offerings fund our worship and our outreach in the
-            community.
-          </blockquote>
-          <div className="flex gap-3.5 justify-center">
-            {hasFeature('foodBank') && (
-              <Button href="/food-bank" variant="outline-dark">
-                See our food bank
-              </Button>
-            )}
+            </section>
           </div>
         </div>
       </section>

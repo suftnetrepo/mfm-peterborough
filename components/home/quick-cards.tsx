@@ -1,6 +1,7 @@
 import Link from 'next/link';
 import Image from 'next/image';
 import { ArrowRight, Clock, User, HandHeart } from 'lucide-react';
+import { ChurchName } from '@/components/church/church-name';
 
 const CARDS = [
   {
@@ -13,7 +14,7 @@ const CARDS = [
   },
   {
     title: 'I Am New',
-    desc: 'New to MFM Peterborough? We\'d love to welcome you.',
+    desc: <>New to <ChurchName />? We&apos;d love to welcome you.</>,
     cta: 'Get started',
     href: '/new-here',
     Icon: User,

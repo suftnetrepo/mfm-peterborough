@@ -8,9 +8,9 @@ See `README.md` for the full context and reasoning behind each step.
 - [ ] Confirm the church's Jerur account is live and you have their `JERUR_NEXT_API_KEY`
 - [ ] Confirm they have a Brevo account (or you're setting one up for them) and you have the API key
 - [ ] Get their brand assets: logo file, primary/accent colours (hex), preferred font if they have one
-- [ ] Get their real venue name and address
+- [ ] Check their address, phone, bank details and service times are saved in Jerur (the site shows nothing for what is not)
 - [ ] Get their real email address for form submissions
-- [ ] Confirm which of the 4 optional features they actually run: WOFBI / BFC / Free Transport / Food Bank
+- [ ] Confirm which of the optional features they actually run: Fellowship / Free Transport / Food Bank
 
 ---
 
@@ -26,9 +26,8 @@ git remote add origin <new-church-repo-url>
 ## Step 2 — Fill in `church.config.ts`
 
 - `name` — full legal/display name
-- `shortName` — used in the nav, footer brand line
+- `shortName` — used in the photo gallery heading
 - `tagline` — one sentence, shown in page metadata and the hero subtext
-- `address.line1` / `address.line2` — venue name and town/postcode
 - `heroPhoto` — set to `'/hero.jpg'` once you drop their photo in `/public`; leave `null` for now
 - `logoPath` — set to `'/logo.png'` once you drop their logo in `/public`; leave `null` for now
 - `theme` — swap every hex value for their real brand colours
@@ -59,8 +58,7 @@ grep -rn "\[Replace\|\[Add\|\[phone\|\[Venue\|\[Town" app/ components/ --include
 
 Key files:
 - `app/about/page.tsx` — the church's real story (2–3 paragraphs)
-- `app/contact/contact-info.tsx` — populated automatically from Jerur settings; fallback strings here
-- Any feature pages you turned on in step 2 (`app/resources/wofbi/page.tsx`, etc.)
+- Any feature pages you turned on in step 2 (`app/food-bank/page.tsx`, etc.)
 
 ## Step 5 — Environment variables
 
@@ -75,7 +73,6 @@ JERUR_NEXT_API_KEY=        # this church's own key
 BREVO_API_KEY=             # from Brevo account
 USER_NAME=                 # the "from" email address in Brevo
 CHURCH_INBOX_EMAIL=        # where contact/prayer/testimony emails go
-TEAM=                      # optional team label used in email templates
 ```
 
 ## Step 6 — Run locally
@@ -91,10 +88,10 @@ empty states, so you can check layout/fonts/colours before the backend is wired.
 
 ## Step 7 — Deploy
 
-Push to a new Git repo. Deploy on Render (same setup as Winners Chapel):
+Push to a new Git repo. Deploy on Render:
 - Build command: `npm run build`
 - Start command: `npm start`
-- Add the 5 env vars from step 5 in the Render dashboard
+- Add the env vars from step 5 in the Render dashboard
 - Point the church's domain at the Render service
 
 ---

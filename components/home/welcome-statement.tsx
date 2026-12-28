@@ -53,7 +53,7 @@ export function WelcomeStatement() {
           <div className="absolute top-4 left-4 right-14 bottom-16 rounded-2xl overflow-hidden shadow-lg z-10">
             <Image
               src="https://images.unsplash.com/photo-1415201364774-f6f0bb35f28f?w=800&q=80"
-              alt="MFM Peterborough worship"
+              alt="People in worship"
               fill
               sizes="480px"
               className="object-cover"
@@ -64,7 +64,7 @@ export function WelcomeStatement() {
           <div className="absolute bottom-0 right-0 w-[55%] h-[52%] rounded-2xl overflow-hidden shadow-xl z-20 border-4 border-white">
             <Image
               src="https://images.unsplash.com/photo-1529156069898-49953e39b3ac?w=600&q=80"
-              alt="MFM Peterborough community"
+              alt="A group of friends"
               fill
               sizes="280px"
               className="object-cover"

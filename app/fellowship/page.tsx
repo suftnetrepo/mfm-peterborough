@@ -3,6 +3,7 @@ import { PageHeader } from '@/components/layout/page-header';
 import { SwrProvider } from '@/components/providers/swr-provider';
 import { FellowshipList } from './fellowship-list';
 import { getFellowshipGroups } from '@/lib/server-data';
+import { requireFeature } from '@/lib/features';
 
 export const metadata: Metadata = {
   title: 'Fellowship',
@@ -12,6 +13,8 @@ export const metadata: Metadata = {
 export const revalidate = 300;
 
 export default async function FellowshipPage() {
+  requireFeature('fellowship');
+
   const groups = await getFellowshipGroups();
   const fallback: Record<string, unknown> = {};
   if (groups) fallback['/api/fellowship'] = groups;

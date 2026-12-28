@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import { PageHeader } from '@/components/layout/page-header';
 import { TestimonyFormSection } from './testimony-form-section';
+import { hasFeature } from '@/lib/features';
 
 export const metadata: Metadata = {
   title: 'Testimonies',
@@ -8,8 +9,8 @@ export const metadata: Metadata = {
 };
 
 // NOTE: there is currently no GET endpoint on Jerur for approved testimonies —
-// only the POST below to submit one. This page shows a couple of manually-curated
-// examples until a real "list approved testimonies" endpoint exists.
+// only the POST below to submit one. Until one exists, this holds hand-written
+// examples, shown only when `writtenTestimonies` is on in church.config.ts.
 const featured = [
   {
     quote:
@@ -27,7 +28,7 @@ export default function TestimoniesPage() {
         description="Share testimonies that reveal God's love, power, and faithfulness."
       />
 
-      {featured.length > 0 && (
+      {hasFeature('writtenTestimonies') && (
         <section className="px-8 py-16 bg-paper-alt">
           <div className="max-w-[720px] mx-auto flex flex-col gap-6">
             {featured.map((item, i) => (

@@ -1,12 +1,12 @@
-# MFM Peterborough — church website
+# MFM Goshen Assembly — church website
 
-The live website for Mountain of Fire and Miracles Ministries, Peterborough branch. Next.js 15
+The live website for MFM Goshen Assembly, the Peterborough branch of Mountain of Fire and Miracles Ministries. Next.js 15
 (App Router) + TypeScript + Tailwind CSS, backed by the shared **Jerur** platform for church data
-(settings, sliders, events, fellowship groups, service and prayer times).
+(settings, sliders, events, service and prayer times, photos, card giving).
 
 This repo started life as a reusable church-site template — some boilerplate patterns you'll still
 see (the Jerur integration, the SWR data-fetching hooks, the form-submission flow) come from that
-origin. It has since diverged into MFM Peterborough's actual site: the copy, branding, legal
+origin. It has since diverged into MFM Goshen Assembly's actual site: the copy, branding, legal
 pages, and resource links throughout are this church's real content, not placeholders.
 
 ## Getting started
@@ -26,12 +26,11 @@ empty states rather than crashing.
 See `.env.example` for the full list. Three groups:
 
 - **Jerur backend** (`JERUR_NEXT_BASE_URL`, `JERUR_NEXT_API_KEY`) — the external service that owns
-  church settings, sliders, events, fellowship groups, and regular/prayer service times.
+  church settings, sliders, events, regular/prayer service times, photos and card gifts.
   `JERUR_NEXT_API_KEY` is this church's own key (an encrypted identifier, not a shared secret — see
-  the comment in `lib/api-client.ts`). This app only ever *reads* from Jerur, via the proxy routes
-  under `app/api/*`.
-- **Brevo** (`BREVO_API_KEY`, `USER_NAME`, `CHURCH_INBOX_EMAIL`, `TEAM`) — sends the contact,
-  prayer request, and testimony form submissions (and WOFBI registration, if that feature is on)
+  the comment in `lib/api-client.ts`). It is used on the server only and never sent to the browser.
+- **Brevo** (`BREVO_API_KEY`, `USER_NAME`, `CHURCH_INBOX_EMAIL`) — sends the contact,
+  prayer request, and testimony form submissions
   as email to this church's inbox.
 - **`NEXT_PUBLIC_SITE_URL`** — the site's real production domain. Backs canonical links, Open
   Graph/Twitter card images, and `sitemap.xml`/`robots.txt` (see `app/layout.tsx`, `app/sitemap.ts`,
@@ -41,16 +40,12 @@ See `.env.example` for the full list. Three groups:
 ## Feature flags (`lib/features.ts`, `church.config.ts`)
 
 Every church-specific *program* — as opposed to core pages every church gets (Home, Events, Give,
-Fellowship, Service Times, Prayer, Contact, New Here, About) — is gated behind a flag in
-`church.config.ts`: `wofbi`, `bfc`, `freeTransport`, `foodBank`. All default to `false`.
+Service Times, Prayer, Contact, New Here, About) — is gated behind a flag in `church.config.ts`:
+`fellowship`, `freeTransport`, `foodBank`. `writtenTestimonies` shows or hides the
+testimonies written into the code. All default to `false`.
 `requireFeature()` is a real guard: a disabled feature's route returns an actual 404, not just a
 hidden nav link that's still reachable by URL. `hasFeature()` is the read-only check used to
 conditionally render nav links and homepage cards.
-
-WOFBI and BFC (under `app/resources/`) ship with real Winners Chapel Peterborough content still
-inside them, deliberately — they're 404-gated off by default, but left as complete, worked
-examples of what a church-specific program page looks like end to end. Confirm with MFM
-Peterborough directly before turning either flag on or reusing that content as-is.
 
 ## The home page "Resources" section
 
@@ -64,31 +59,43 @@ static, hand-written copy with external links, not backend-driven like the rest 
 - `app/layout.tsx` sets `metadataBase`, Open Graph/Twitter card metadata, keywords, favicon, and a
   `Church` JSON-LD block whose address/phone/email are pulled live from Jerur settings where
   available.
-- Every page title reads `<Page> — MFM Peterborough`; the home page is the one exception and reads
-  just `MFM Peterborough` (see the comment in `app/page.tsx`).
+- Every page title reads `<Page> — <church name>`; the home page is the one exception and reads just
+  the name (see the comment in `app/page.tsx`).
 - `app/sitemap.ts` / `app/robots.ts` generate `sitemap.xml` and `robots.txt`, both driven by
   `NEXT_PUBLIC_SITE_URL` — see the env var note above.
+
+## Giving
+
+`/give` shows bank details from Jerur and, while Jerur says that card giving is on, a card form.
+`app/api/giving/checkout` asks Jerur to open Stripe's payment page. It only says that it is the
+website; the address to return to is in Jerur's own list (`constants/churchWebsites.js` in
+jerur-next), so **a new domain has to be changed there too**. Each gift has an id that stays the same
+until it is paid or changed, so a double click or a retry leads to the same payment.
+`/give/thank-you` reads the result from Jerur and is kept out of search engines.
+
+To try it locally, run Jerur with `next dev`, and this site on port 3001.
+
+`yarn test` checks the logic behind all of this.
 
 ## Legal pages
 
 `app/privacy-policy/`, `app/terms/`, `app/cookies/` contain real, usable policy text grounded in
 what this codebase actually does (checked against the contact/prayer/testimony/event-registration
 forms and confirmed there's no analytics or tracking anywhere in the site). Contact details on
-these pages pull live from Jerur settings, falling back to `church.config.ts`. Still worth a
+these pages pull live from Jerur settings; what is not saved there is left out. Still worth a
 solicitor's review before treating this as final legal cover — especially the donations clause in
-`app/terms/page.tsx` once MFM Peterborough's charity/legal registration status is confirmed.
+`app/terms/page.tsx` once the church's charity/legal registration status is confirmed.
 
-## Known gaps, inherited from the live Winners Chapel site this template was extracted from
+## Known gaps, inherited from the template this site was made from
 
 - **No public Jerur endpoint for contact/prayer-request/testimony submissions** — these go through
   this site's own Brevo integration (`lib/handle-submission.ts`). Fine for a single-church
   deployment like this one; would be a real problem in a shared multi-tenant deployment.
 - **No public Jerur endpoint for approved testimonies either** — `components/home/testimony-band.tsx`
-  is manually-curated static content until that read endpoint exists (see the comment at the top of
-  that file).
+  is hand-written content, hidden unless `writtenTestimonies` is on in `church.config.ts`.
 - **Don't remove `lib/route-cache.ts`.** It caches the Jerur read routes; without it, every SWR
   revalidation (window focus, reconnect) would hit Jerur directly with zero caching in between,
-  which caused a real 429 rate-limit incident on the live Winners Chapel site.
+  which caused a real 429 rate-limit incident on a live site.
 
 ## Project structure
 
@@ -96,7 +103,6 @@ solicitor's review before treating this as final legal cover — especially the 
 church.config.ts      The one file most day-to-day edits touch — theme, features, identity
 app/                   Pages (App Router) and API routes
   api/                Proxy routes to Jerur + email submission routes
-  resources/           Feature-gated example program pages (WOFBI, BFC) — off by default
   sitemap.ts           Generates sitemap.xml
   robots.ts            Generates robots.txt
 components/

@@ -1,18 +1,15 @@
 import type { Metadata } from 'next';
 import { PageHeader } from '@/components/layout/page-header';
+import { LegalContact } from '@/components/layout/legal-contact';
 import { LegalSection, LegalList } from '@/components/layout/legal-section';
-import { getChurchSettings } from '@/lib/server-data';
-import { churchConfig } from '@/church.config';
+import { getChurchName } from '@/lib/server-data';
 
 export const metadata: Metadata = { title: 'Terms' };
 
-export const revalidate = 300;
-
-const LAST_UPDATED = 'September 2026';
+const LAST_UPDATED = 'December 2026';
 
 export default async function TermsPage() {
-  const settings = await getChurchSettings();
-  const email = settings?.data?.email || 'mfmpeterborough@gmail.com';
+  const name = await getChurchName();
 
   return (
     <main>
@@ -26,11 +23,11 @@ export default async function TermsPage() {
           </LegalSection>
 
           <LegalSection title="2. About us">
-            <p>This website is operated by {churchConfig.name} (&ldquo;we&rdquo;, &ldquo;us&rdquo;, &ldquo;our&rdquo;), a local congregation of Mountain of Fire and Miracles Ministries.</p>
+            <p>This website is operated by {name} (&ldquo;we&rdquo;, &ldquo;us&rdquo;, &ldquo;our&rdquo;), a local congregation of Mountain of Fire and Miracles Ministries.</p>
           </LegalSection>
 
           <LegalSection title="3. Using this website">
-            <p>You are welcome to browse this website and use the contact, prayer request, testimony, and event registration forms for their intended purpose. You agree not to:</p>
+            <p>You are welcome to browse this website and use the contact, prayer request, testimony, event registration, and giving forms for their intended purpose. You agree not to:</p>
             <LegalList
               items={[
                 'use this website in any way that is unlawful, fraudulent, or harmful to us or anyone else',
@@ -43,7 +40,7 @@ export default async function TermsPage() {
 
           <LegalSection title="4. Content and intellectual property">
             <p>
-              Unless otherwise stated, the text, images, and design of this website belong to {churchConfig.shortName} or are used with
+              Unless otherwise stated, the text, images, and design of this website belong to {name} or are used with
               permission. You may view and print pages for your own personal, non-commercial use, but you may not otherwise copy,
               reproduce, or distribute our content without our written consent.
             </p>
@@ -59,8 +56,9 @@ export default async function TermsPage() {
 
           <LegalSection title="6. Giving and donations">
             <p>
-              Details of ways to give — including our online giving link and bank transfer details — are provided on our{' '}
-              <a href="/give" className="text-indigo hover:text-indigo-deep">Give</a> page for your convenience. Donations are made
+              Ways to give, including by card and by bank transfer when they are available, are on our{' '}
+              <a href="/give" className="text-indigo hover:text-indigo-deep">Give</a> page for your convenience. Card gifts are paid on a page
+              run by Stripe and go to our own Stripe account. Donations are made
               voluntarily and at your own discretion. While we take care to keep this information accurate and up to date, please
               double-check payment details before transferring funds, and contact us directly if you are ever unsure. We are not
               responsible for payments made to incorrect details as a result of fraud or a third party impersonating us.
@@ -69,7 +67,7 @@ export default async function TermsPage() {
 
           <LegalSection title="7. Third-party links">
             <p>
-              This website may link to third-party services — such as our online giving partner, video-conferencing tools, or social media
+              This website may link to third-party services — such as Stripe for card gifts, video-conferencing tools, or social media
               pages. We are not responsible for the content, accuracy, or privacy practices of those third-party sites, and linking to them
               does not imply our endorsement of everything they contain.
             </p>
@@ -99,8 +97,7 @@ export default async function TermsPage() {
 
           <LegalSection title="12. Contact us">
             <p>
-              If you have any questions about these terms, contact us at{' '}
-              <a href={`mailto:${email}`} className="text-indigo hover:text-indigo-deep">{email}</a>.
+              If you have any questions about these terms, contact us <LegalContact />.
             </p>
           </LegalSection>
         </div>

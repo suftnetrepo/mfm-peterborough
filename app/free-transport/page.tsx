@@ -1,6 +1,8 @@
 import type { Metadata } from 'next';
 import { PageHeader } from '@/components/layout/page-header';
 import { requireFeature } from '@/lib/features';
+import { getChurchSettings } from '@/lib/server-data';
+import { churchPhone } from '@/lib/church';
 import { Car, Receipt, RefreshCcw, Phone } from 'lucide-react';
 
 export const metadata: Metadata = {
@@ -27,12 +29,13 @@ const steps = [
   {
     icon: Phone,
     title: 'Need help?',
-    description: 'If you need assistance with booking or claiming, call [phone number].'
+    description: 'If you need assistance with booking or claiming, contact us.'
   }
 ];
 
-export default function FreeTransportPage() {
+export default async function FreeTransportPage() {
   requireFeature('freeTransport');
+  const phone = churchPhone((await getChurchSettings())?.data);
 
   return (
     <main>
@@ -56,11 +59,11 @@ export default function FreeTransportPage() {
                 <div>
                   <h4 className="font-semibold text-base mb-1.5">{step.title}</h4>
                   <p className="text-[14.5px] text-ink-soft">
-                    {step.title === 'Need help?' ? (
+                    {step.title === 'Need help?' && phone ? (
                       <>
                         If you need assistance with booking or claiming, call{' '}
-                        <a href="tel:00000000000" className="text-gold-deep font-semibold">
-                          [phone number]
+                        <a href={`tel:${phone}`} className="text-gold-deep font-semibold">
+                          {phone}
                         </a>
                         .
                       </>

@@ -8,7 +8,6 @@ const STATIC_ROUTES = [
   '/about',
   '/service-times',
   '/prayers',
-  '/fellowship',
   '/events',
   '/new-here',
   '/give',
@@ -23,10 +22,9 @@ export default function sitemap(): MetadataRoute.Sitemap {
   // Only list feature-gated routes when the feature is actually on — the
   // page 404s otherwise, and a 404 in the sitemap just wastes crawl budget.
   const featureRoutes = [
+    hasFeature('fellowship') && '/fellowship',
     hasFeature('foodBank') && '/food-bank',
-    hasFeature('freeTransport') && '/free-transport',
-    hasFeature('wofbi') && '/resources/wofbi',
-    hasFeature('bfc') && '/resources/bfc'
+    hasFeature('freeTransport') && '/free-transport'
   ].filter((route): route is string => Boolean(route));
 
   const now = new Date();

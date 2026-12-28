@@ -2,19 +2,23 @@ import type { Metadata } from 'next';
 import { PageHeader } from '@/components/layout/page-header';
 import { FaqAccordion } from '@/components/faq/accordion';
 import { Button } from '@/components/ui/button';
-import { churchConfig } from '@/church.config';
+import { getChurchSettings, getRegularServices } from '@/lib/server-data';
+import { addressLines, serviceHours } from '@/lib/church';
+import { hasFeature } from '@/lib/features';
+import type { RegularService } from '@/types/church';
 
 export const metadata: Metadata = {
   title: 'New Here',
   description: "We're excited to meet you. Discover what to expect and how to get connected."
 };
 
-const faqItems = [
-  { question: 'How long are the services?', answer: 'Sunday and midweek services are 90 minutes long.' },
-  {
-    question: 'What are the service times?',
-    answer: 'We run services every Sunday at 9:00 and 11:00. On Wednesdays, our midweek service starts at 19:00.'
-  },
+const faqItems = (services: RegularService[], address: string) => [
+  ...(services.length
+    ? [{
+        question: 'What are the service times?',
+        answer: `${services.map((service) => [service.title, serviceHours(service)].filter(Boolean).join(': ')).join('. ')}.`
+      }]
+    : []),
   {
     question: 'Who is Jesus Christ?',
     answer:
@@ -24,17 +28,22 @@ const faqItems = [
     question: 'What if I need prayer or counselling?',
     answer: "There are pastors available to counsel and pray with you after every service. Just speak to an usher and they'll be happy to direct you."
   },
-  {
-    question: 'Do you provide childcare?',
-    answer: "Yes — our children's church (ages 2–12) and teens church (ages 13–19) run alongside every main service."
-  },
+  ...(hasFeature('childcareAnswer')
+    ? [{
+        question: 'Do you provide childcare?',
+        answer: "Yes — our children's church (ages 2–12) and teens church (ages 13–19) run alongside every main service."
+      }]
+    : []),
   {
     question: 'Where can I park?',
-    answer: `Free parking is available on-site at ${churchConfig.address.line1}. Friendly ushers will be there to guide you as you arrive.`
+    answer: `Free parking is available on-site${address && ` at ${address}`}. Friendly ushers will be there to guide you as you arrive.`
   }
 ];
 
-export default function NewHerePage() {
+export default async function NewHerePage() {
+  const [settings, services] = await Promise.all([getChurchSettings(), getRegularServices()]);
+  const items = faqItems(services?.data ?? [], addressLines(settings?.data).join(', '));
+
   return (
     <main>
       <PageHeader
@@ -44,7 +53,7 @@ export default function NewHerePage() {
       />
 
       <section className="px-8 py-[90px]">
-        <FaqAccordion items={faqItems} />
+        <FaqAccordion items={items} />
       </section>
 
       <section className="bg-paper-alt text-center px-8 py-16">

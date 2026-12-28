@@ -1,7 +1,7 @@
 import { NextResponse } from 'next/server';
 import { sendBrevoEmail } from '@/lib/mail';
 import { emailTemplates } from '@/lib/email-templates';
-import { churchConfig } from '@/church.config';
+import { getChurchName } from '@/lib/server-data';
 
 type SubmissionType = 'contactSubmission' | 'prayerRequest' | 'testimonySubmission';
 
@@ -20,16 +20,17 @@ export async function handleSubmission(req: Request, type: SubmissionType) {
       return NextResponse.json({ error: 'First name, last name, email, and message are required.' }, { status: 400 });
     }
 
+    const church = await getChurchName();
     const html = emailTemplates[type]({
       firstName: first_name,
       lastName: last_name,
       email,
       message,
-      teamName: process.env.TEAM
+      teamName: church
     });
 
     await sendBrevoEmail({
-      sender: { email: process.env.USER_NAME ?? '', name: `${churchConfig.name} website` },
+      sender: { email: process.env.USER_NAME ?? '', name: `${church} website` },
       to: [{ email: process.env.CHURCH_INBOX_EMAIL ?? '' }],
       subject: subjects[type](`${first_name} ${last_name}`),
       textContent: message,

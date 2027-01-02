@@ -148,11 +148,6 @@ export function Hero() {
                   <span className="font-display text-white/50 text-lg px-4 text-center">{current.title}</span>
                 </div>
               )}
-              {/* Subtle "click to enlarge" hint */}
-              <div className="absolute bottom-0 inset-x-0 py-2 text-center text-[11px] font-medium text-white/60"
-                style={{ background: 'linear-gradient(transparent, rgba(0,0,0,0.55))' }}>
-                Click to view
-              </div>
             </button>
 
             {/* Dots */}

@@ -1,5 +1,5 @@
 import type { Metadata } from 'next';
-import { Playfair_Display, Inter, IBM_Plex_Mono } from 'next/font/google';
+import { Playfair_Display, Inter, IBM_Plex_Mono, Lora } from 'next/font/google';
 import './globals.css';
 import { Navbar } from '@/components/layout/navbar';
 import { Footer } from '@/components/layout/footer';
@@ -11,6 +11,8 @@ import { churchConfig } from '@/church.config';
 const displayFont = Playfair_Display({ subsets: ['latin'], variable: '--font-display', weight: ['400', '500', '600'] });
 const sansFont = Inter({ subsets: ['latin'], variable: '--font-sans', weight: ['400', '500', '600', '700'] });
 const monoFont = IBM_Plex_Mono({ subsets: ['latin'], variable: '--font-mono', weight: ['500'] });
+// Used only for the home page hero title.
+const heroFont = Lora({ subsets: ['latin'], variable: '--font-hero', weight: ['500'], style: ['normal', 'italic'] });
 
 // Set NEXT_PUBLIC_SITE_URL once the site has a real production domain —
 // it backs canonical links, Open Graph/Twitter cards, and sitemap.xml/robots.txt.
@@ -95,7 +97,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
   };
 
   return (
-    <html lang="en" className={`${displayFont.variable} ${sansFont.variable} ${monoFont.variable}`}>
+    <html lang="en" className={`${displayFont.variable} ${sansFont.variable} ${monoFont.variable} ${heroFont.variable}`}>
       <body className="min-h-screen flex flex-col">
         {/* eslint-disable-next-line react/no-danger */}
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, '\\u003c') }} />

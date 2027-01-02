@@ -61,97 +61,92 @@ export function Hero() {
 
   return (
     <>
-      {/* Hero — real photo bg with dark purple overlay, two columns */}
-      <div className="w-full relative">
-        {/* Background photo */}
-        <div className="absolute inset-0">
+      {/* Hero — calm deep purple over a heavily blurred photo, two columns */}
+      <div className="w-full relative bg-[#14092c]">
+        {/* Background photo — blurred past recognition; scaled up so the soft edges stay out of view */}
+        <div className="absolute inset-0 overflow-hidden">
           <Image
             src="https://images.unsplash.com/photo-1609234656388-0ff363383899?w=1600&q=80"
             alt=""
             fill
             priority
             sizes="100vw"
-            className="object-cover object-center"
+            className="object-cover object-center blur-[14px] scale-[1.2]"
           />
-          {/* Heavy dark purple overlay — left side very dark for text, right fades slightly */}
+          {/* Deep purple overlay — slightly lighter on the right */}
           <div className="absolute inset-0"
-            style={{ background: 'linear-gradient(to right, rgba(10,4,26,0.94) 0%, rgba(10,4,26,0.88) 50%, rgba(10,4,26,0.80) 100%)' }}
+            style={{ background: 'linear-gradient(to right, rgba(20,9,44,0.95), rgba(30,14,62,0.86))' }}
           />
         </div>
         <div className="relative max-w-[1200px] mx-auto px-8 py-16 grid grid-cols-1 lg:grid-cols-[1.05fr_0.95fr] gap-12 items-center">
 
           {/* Left — text */}
           <div>
-            <h1 className="font-display text-white font-semibold leading-[1.06] mb-5"
-              style={{ fontSize: 'clamp(34px, 4vw, 52px)' }}>
-              Encounter God.
-              <br />Grow in faith.
-              <br /><em className="not-italic italic font-medium" style={{ color: '#E05A00' }}>
-                Walk in miracles.
-              </em>
+            <h1 className="text-white font-medium mb-5"
+              style={{
+                fontFamily: 'var(--font-hero), Georgia, serif',
+                fontSize: 'clamp(32px, 3.4vw, 44px)',
+                lineHeight: 1.22,
+                letterSpacing: '-0.01em'
+              }}>
+              Come as you are.
+              <br />Pray with us.
+              <br /><em className="italic" style={{ color: '#F3B38A' }}>A God who answers.</em>
             </h1>
-            <p className="text-[15px] leading-[1.85] mb-9 max-w-[440px]"
-              style={{ color: 'rgba(197,184,224,0.9)' }}>
+            <p className="text-[16px] leading-[1.7] mb-9 max-w-[440px] text-[#E9E4F0]">
               A warm, Bible-believing community devoted to revival, answered prayer, and the
               unlimited demonstration of God&apos;s power. Come and experience it for yourself.
             </p>
             <div className="flex flex-wrap gap-3">
               <Link href="/new-here"
-                className="bg-gold hover:bg-gold-deep font-semibold text-sm px-7 py-3 rounded transition-colors"
-                style={{ color: '#1A0A2E' }}>
+                className="inline-flex items-center justify-center h-[46px] px-5 min-[390px]:px-7 rounded-[6px] border border-transparent bg-[#C2500F] hover:bg-[#A8440C] font-semibold text-sm text-white transition-colors">
                 Plan your visit
               </Link>
               <Link href="/service-times"
-                className="font-semibold text-sm px-7 py-3 rounded transition-colors text-white"
-                style={{ border: '1.5px solid rgba(255,255,255,0.3)' }}>
+                className="inline-flex items-center justify-center h-[46px] px-5 min-[390px]:px-7 rounded-[6px] border border-[rgba(255,255,255,0.45)] font-semibold text-sm text-white transition-colors">
                 Service times
               </Link>
             </div>
           </div>
 
-          {/* Right — bigger flyer carousel with lightbox */}
-          <div className="relative flex items-center justify-center">
-            {/* Shadow depth layer */}
-            <div className="absolute rounded-md opacity-60"
-              style={{
-                width: '78%', aspectRatio: '3/4',
-                background: '#2D1060',
-                transform: 'rotate(5deg) translate(18px, 12px)',
-                boxShadow: '0 28px 50px rgba(0,0,0,0.7)'
-              }} />
+          {/* Right — flyer carousel as a neat stack, with lightbox */}
+          <div className="flex flex-col items-center">
+            {/* The extra 24px holds the offset cards, so the whole stack is centred */}
+            <div className="pr-6 pb-6" style={{ width: 'calc(78% + 24px)' }}>
+              <div className="relative" style={{ aspectRatio: '3/4' }}>
+                <div className="absolute inset-0 rounded-[6px] translate-x-6 translate-y-6 bg-[#3b1a78] opacity-[0.55]" />
+                <div className="absolute inset-0 rounded-[6px] translate-x-3 translate-y-3 bg-[#4a2196]" />
 
-            {/* Main flyer card — bigger, clickable */}
-            <button
-              onClick={() => openLightbox(idx)}
-              className="relative rounded-md overflow-hidden cursor-zoom-in focus:outline-none"
-              style={{
-                width: '78%', aspectRatio: '3/4',
-                transform: 'rotate(-2deg)',
-                boxShadow: '0 28px 50px rgba(0,0,0,0.7)'
-              }}
-              aria-label="View full flyer"
-            >
-              {current.secure_url && !imgErrors.has(current.secure_url) ? (
-                <Image
-                  key={current.secure_url}
-                  src={current.secure_url}
-                  alt={current.title || 'MFM flyer'}
-                  fill
-                  sizes="360px"
-                  className="object-cover"
-                  priority={idx === 0}
-                  onError={() => markImgError(current.secure_url!)}
-                />
-              ) : (
-                <div className="absolute inset-0 flex items-center justify-center"
-                  style={{ background: 'linear-gradient(135deg,#3A0870,#1A0A2E)' }}>
-                  <span className="font-display text-white/50 text-lg px-4 text-center">{current.title}</span>
-                </div>
-              )}
-            </button>
+                {/* Main flyer card — clickable */}
+                <button
+                  onClick={() => openLightbox(idx)}
+                  className="absolute inset-0 rounded-[6px] overflow-hidden cursor-zoom-in focus:outline-none"
+                  style={{ boxShadow: '0 14px 32px rgba(0,0,0,0.35)' }}
+                  aria-label="View full flyer"
+                >
+                  {current.secure_url && !imgErrors.has(current.secure_url) ? (
+                    <Image
+                      key={current.secure_url}
+                      src={current.secure_url}
+                      alt={current.title || 'MFM flyer'}
+                      fill
+                      sizes="360px"
+                      className="object-cover"
+                      priority={idx === 0}
+                      onError={() => markImgError(current.secure_url!)}
+                    />
+                  ) : (
+                    <div className="absolute inset-0 flex items-center justify-center"
+                      style={{ background: 'linear-gradient(135deg,#3A0870,#1A0A2E)' }}>
+                      <span className="font-display text-white/50 text-lg px-4 text-center">{current.title}</span>
+                    </div>
+                  )}
+                </button>
+              </div>
+            </div>
 
             {/* Dots */}
-            <div className="absolute -bottom-7 left-1/2 -translate-x-1/2 flex items-center gap-1.5">
+            <div className="mt-6 flex items-center gap-1.5">
               {flyers.map((_, i) => (
                 <button key={i} onClick={() => setIdx(i)} aria-label={`Slide ${i + 1}`}
                   className={`rounded-full transition-all ${i === idx ? 'w-5 h-2 bg-gold' : 'w-2 h-2 bg-white/30 hover:bg-white/50'}`}

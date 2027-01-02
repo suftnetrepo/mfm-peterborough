@@ -9,13 +9,6 @@ export function WelcomeStatement() {
 
         {/* Left — text */}
         <div className="relative">
-          <div className="flex items-center gap-3 mb-4">
-            <div className="w-8 h-[2px] bg-gold" />
-            <span className="font-mono text-[10.5px] tracking-[0.18em] uppercase text-gold-deep font-medium">
-              You&apos;re welcome here
-            </span>
-          </div>
-
           <h2 className="font-display text-[38px] font-semibold text-ink leading-[1.1] mb-3">
             A very warm welcome
           </h2>

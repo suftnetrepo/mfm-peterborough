@@ -28,3 +28,6 @@ Thumbs.db
 
 # Vercel / Render
 .vercel/
+
+# Original photos (never commit: this repo is public)
+data/images/

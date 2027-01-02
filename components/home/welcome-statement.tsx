@@ -43,25 +43,25 @@ export function WelcomeStatement() {
             ))}
           </div>
 
-          {/* Large background photo — worship/raised hands */}
+          {/* Large background photo — crop positions keep faces whole and clear of the front photo */}
           <div className="absolute top-4 left-4 right-14 bottom-16 rounded-2xl overflow-hidden shadow-lg z-10">
             <Image
-              src="https://images.unsplash.com/photo-1415201364774-f6f0bb35f28f?w=800&q=80"
-              alt="People in worship"
+              src="/images/welcome-large.jpg"
+              alt="Church members greeting one another in the hall"
               fill
               sizes="480px"
-              className="object-cover"
+              className="object-cover object-[right_-56px_bottom_0px] min-[375px]:object-[right_-34px_bottom_0px] min-[390px]:object-[right_-56px_bottom_0px] min-[410px]:object-[right_-34px_bottom_0px] min-[450px]:object-[50%_58%] lg:object-[50%_100%]"
             />
           </div>
 
-          {/* Smaller foreground photo — people/community */}
+          {/* Smaller foreground photo — crop positions fall between people, not through faces */}
           <div className="absolute bottom-0 right-0 w-[55%] h-[52%] rounded-2xl overflow-hidden shadow-xl z-20 border-4 border-white">
             <Image
-              src="https://images.unsplash.com/photo-1529156069898-49953e39b3ac?w=600&q=80"
-              alt="A group of friends"
+              src="/images/welcome-small.jpg"
+              alt="Singers in white dresses and yellow hats on stage"
               fill
               sizes="280px"
-              className="object-cover"
+              className="object-cover object-[59%_40%] min-[420px]:object-[20%_40%] min-[480px]:object-[100%_40%]"
             />
           </div>
 

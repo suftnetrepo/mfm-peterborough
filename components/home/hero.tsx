@@ -61,22 +61,20 @@ export function Hero() {
 
   return (
     <>
-      {/* Hero — calm deep purple over a heavily blurred photo, two columns */}
+      {/* Hero — photo under a purple overlay, two columns */}
       <div className="w-full relative bg-[#14092c]">
-        {/* Background photo — blurred past recognition; scaled up so the soft edges stay out of view */}
-        <div className="absolute inset-0 overflow-hidden">
+        {/* Background photo */}
+        <div className="absolute inset-0">
           <Image
             src="https://images.unsplash.com/photo-1609234656388-0ff363383899?w=1600&q=80"
             alt=""
             fill
             priority
             sizes="100vw"
-            className="object-cover object-center blur-[14px] scale-[1.2]"
+            className="object-cover object-center"
           />
-          {/* Deep purple overlay — slightly lighter on the right */}
-          <div className="absolute inset-0"
-            style={{ background: 'linear-gradient(to right, rgba(20,9,44,0.95), rgba(30,14,62,0.86))' }}
-          />
+          {/* Purple overlay — even on phones, where the words span the full width; lighter to the right on wider screens */}
+          <div className="absolute inset-0 bg-[rgba(16,7,36,0.80)] md:bg-transparent md:bg-[linear-gradient(to_right,rgba(16,7,36,0.88)_0%,rgba(20,9,44,0.74)_50%,rgba(26,12,54,0.55)_100%)]" />
         </div>
         <div className="relative max-w-[1200px] mx-auto px-8 py-16 grid grid-cols-1 lg:grid-cols-[1.05fr_0.95fr] gap-12 items-center">
 
